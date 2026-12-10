@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prepper Central — Household Readiness</title>
+<meta name="description" content="Prepper Central: plan water, food, supplies and readiness for your household. Free Starter, Pro $7/month.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 10v13c0 11-7.6 18.6-18 22C13.6 41.6 6 34 6 23V10L24 3z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 12v22M14 23h20" stroke="currentColor" stroke-width="3"/></svg>
+      <div>
+        <h1>Prepper Central</h1>
+        <p class="tagline">One readiness fix a day. Start with 7 days — grow to 14.</p>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#setup">Household</a>
+      <a href="#water">Water</a>
+      <a href="#food">Food</a>
+      <a href="#score">Score</a>
+      <a href="#supplies">Supplies</a>
+      <a href="#rotation">Rotation</a>
+      <a href="#pro">Go Pro</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SCORE SUMMARY STRIP -->
+  <section class="card score-strip" aria-label="Your readiness score">
+    <div>
+      <div class="score-number"><span id="scoreTotal">0</span><span class="score-of">/100</span></div>
+      <div class="score-label">Readiness Score</div>
+    </div>
+    <div class="score-bar-wrap">
+      <div class="score-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scoreBarAria">
+        <div class="score-bar-fill" id="scoreBarFill"></div>
+      </div>
+      <p class="score-note" id="scoreNote">Tick items in the Score section below and watch this grow.</p>
+    </div>
+    <div class="coverage-box">
+      <div><strong id="covWaterDays">0</strong> days of water</div>
+      <div><strong id="covFoodDays">0</strong> days of food</div>
+      <div>Target: <strong id="covTarget">7</strong> days</div>
+    </div>
+  </section>
+
+  <!-- 1. HOUSEHOLD SETUP -->
+  <section class="card" id="setup">
+    <h2>1. Your Household</h2>
+    <p>Tell Prepper Central who you are planning for. Everything else on this page does the math for you. Your answers save on this device only.</p>
+    <div class="grid">
+      <label class="field">
+        <span>People in your household</span>
+        <input type="number" id="hhPeople" min="1" max="30" step="1" value="2" inputmode="numeric">
+      </label>
+      <label class="field">
+        <span>Target days of supplies</span>
+        <input type="number" id="hhDays" min="1" max="90" step="1" value="7" inputmode="numeric">
+        <small>Start at 7 days. When you hit 7, grow to 14.</small>
+      </label>
+      <label class="field">
+        <span>Pets (optional)</span>
+        <input type="text" id="hhPets" placeholder="e.g. 1 dog, 2 cats">
+        <small>Pets need water and food too — add a little extra.</small>
+      </label>
+    </div>
+  </section>
+
+  <!-- 2. WATER -->
+  <section class="card" id="water">
+    <h2>2. Water</h2>
+    <p class="rule">Rule: <strong>1 gallon per person per day</strong> — drinking plus a little for cooking and washing.</p>
+    <div class="result-line">You need <strong id="waterNeeded">14 gallons</strong> for <span id="waterNeedDetail">2 people × 7 days</span>.</div>
+    <label class="field">
+      <span>Gallons of water you have stored right now</span>
+      <input type="number" id="waterStored" min="0" step="0.5" value="0" inputmode="decimal">
+    </label>
+    <div class="result-line big" id="waterCoverage">That covers <strong>0 days</strong>.</div>
+    <div class="mini-bar"><div class="mini-fill water-fill" id="waterBar"></div></div>
+  </section>
+
+  <!-- 3. FOOD -->
+  <section class="card" id="food">
+    <h2>3. Food</h2>
+    <p class="rule">Rule: <strong>3 meals per person per day</strong>. Count cans, boxes and pouches as meals if one person could eat one for a meal.</p>
+    <div class="result-line">You need <strong id="foodNeeded">42 meals</strong> for <span id="foodNeedDetail">2 people × 7 days × 3 meals</span>.</div>
+    <label class="field">
+      <span>Meals you have stored right now</span>
+      <input type="number" id="foodStored" min="0" step="1" value="0" inputmode="numeric">
+    </label>
+    <div class="result-line big" id="foodCoverage">That covers <strong>0 days</strong>.</div>
+    <div class="mini-bar"><div class="mini-fill food-fill" id="foodBar"></div></div>
+  </section>
+
+  <!-- 4. READINESS SCORE -->
+  <section class="card" id="score">
+    <h2>4. Readiness Score — 100 Points</h2>
+    <p>Tick what your household honestly has ready today. No guessing — if it is not in the house, leave it unticked.</p>
+    <div id="scoreSections"></div>
+  </section>
+
+  <!-- 5. SUPPLY CHECKLIST -->
+  <section class="card" id="supplies">
+    <h2>5. Supply Checklist</h2>
+    <p>Type how many you <strong>have</strong> next to how many you <strong>need</strong> (the target). Change any number — it all saves automatically.</p>
+    <div class="table-wrap">
+      <table class="supply-table">
+        <thead><tr><th>Supply</th><th>Have</th><th>Target</th><th>Status</th></tr></thead>
+        <tbody id="supplyBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. ROTATION TRACKER -->
+  <section class="card" id="rotation">
+    <h2>6. Rotation Tracker</h2>
+    <p class="rule">Rotation rule: <strong>eat what expires soonest first</strong>, and replace it on your next normal shop. Write the new date down here.</p>
+    <form id="rotationForm" class="grid rotation-form">
+      <label class="field">
+        <span>Item name</span>
+        <input type="text" id="rotName" required placeholder="e.g. Canned beans">
+      </label>
+      <label class="field">
+        <span>Expiry date</span>
+        <input type="date" id="rotDate" required>
+      </label>
+      <div class="field btn-field">
+        <button type="submit" class="btn">Add item</button>
+      </div>
+    </form>
+    <ul class="rotation-list" id="rotationList"></ul>
+    <p class="empty-note" id="rotationEmpty">Nothing tracked yet. Add your first item above.</p>
+  </section>
+
+  <!-- 7. PRO -->
+  <section class="card pro-card" id="pro">
+    <h2>Go Further</h2>
+    <div class="pro-grid">
+      <div class="offer">
+        <h3>Prepper Central Pro — $7/month</h3>
+        <p>Pro keeps your full readiness plan growing past the basics: the complete score system, rotation tracking and planning tools to take your household from 7 days to 14 and beyond.</p>
+        <a class="btn btn-pro" href="https://buy.stripe.com/dRm3cu6Zm2G5e2a8539EI01" rel="noopener">Get Pro — $7/month</a>
+        <p class="fine">Billed monthly through Stripe. Cancel any time.</p>
+      </div>
+      <div class="offer">
+        <h3>Prepper Bundle — $29/month</h3>
+        <p>The full bundle: the 8-page Prepper Bundle PDF with the starter checklist, planning sheets and math, the 4-weekend build guide, the 100-point score sheet, the rotation log, and the launch scripts and checklists.</p>
+        <a class="btn btn-bundle" href="https://buy.stripe.com/cNicN4cjG80paPY0CB9EI02" rel="noopener">Get the Bundle — $29/month</a>
+        <p class="fine">Billed monthly through Stripe — $29/month recurring. Cancel any time.</p>
+      </div>
+    </div>
+    <p class="fine">Free Starter is everything above on this page — no account, no sign-up. Your numbers are stored only in this browser on this device.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Prepper Central — start with 7 days, grow to 14. One readiness fix a day.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
